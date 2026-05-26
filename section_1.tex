@@ -1,0 +1,47 @@
+\section{Introducción}
+
+\subsection{Antecedentes del problema}
+
+Resulta revelador observar cómo la densidad de potencia en sistemas electrónicos ha escalado a ritmos que superan con creces la capacidad de disipación térmica de las soluciones convencionales. Aunque los enfoques basados en disipadores pasivos y ventilación forzada han servido durante décadas, su efectividad tiende a colapsar cuando los flujos de calor superan ciertos umbrales críticos. 
+
+Particularmente llamativo es el hecho de que, en aplicaciones de power electronics de alta densidad, los investigadores reportan flujos térmicos habituales entre 200 y 450\,W/cm², niveles que generan gradientes de temperatura capaces de acelerar drásticamente mecanismos de degradación \cite{AboZahhad2022}. Uno de los desafíos persistentes que surge al analizar estos sistemas radica en la fuerte acoplación entre las pérdidas eléctricas y el comportamiento térmico: pequeñas ineficiencias en la conmutación se traducen rápidamente en puntos calientes que comprometen la vida útil del dispositivo. 
+
+Lejos de ser un problema marginal, esta dinámica crea un cuello de botella fundamental para el avance de tecnologías que demandan mayor miniaturización y rendimiento simultáneo.
+
+\subsection{Importancia en telecomunicaciones}
+
+En el ámbito de las telecomunicaciones, las exigencias se vuelven aún más estrictas. El despliegue masivo de infraestructuras 5G y el inminente salto hacia 6G han impulsado el uso intensivo de módulos basados en SiC y GaN, capaces de operar a frecuencias y potencias antes inalcanzables. Sin embargo, esta capacidad viene acompañada de densidades térmicas extremas. 
+
+Estudios recientes han demostrado prototipos de enfriamiento integrado que manejan flujos de calor superiores a 1000\,W/cm² en módulos de potencia SiC, marcando un hito técnico pero también evidenciando los límites de las arquitecturas tradicionales \cite{Tang2024}. En estaciones base, centros de datos edge y equipos de transmisión de alta capacidad, el control térmico no solo afecta la eficiencia energética: determina directamente la disponibilidad del servicio y la confiabilidad de redes críticas. 
+
+Una gestión térmica deficiente se traduce en mayor consumo energético, reducción del MTBF y costos operativos elevados. Por ello, optimizar la disipación de calor deja de ser un ejercicio de ingeniería auxiliar para convertirse en un factor estratégico de competitividad.
+
+\subsection{Objetivos e hipótesis}
+
+Este trabajo parte de la convicción de que es posible reconciliar altas densidades de potencia con confiabilidad sostenida mediante un enfoque sistemático de optimización térmica multifísica. La hipótesis central sostiene que la combinación de modelado electro-térmico acoplado, optimización topológica y el uso estratégico de materiales de cambio de fase (PCM) puede reducir significativamente las temperaturas de unión bajo perfiles de carga transitorios típicos de telecomunicaciones, manteniendo al mismo tiempo mejoras en densidad de potencia.
+
+Los objetivos concretos incluyen desarrollar un marco de modelado y simulación robusto, proponer configuraciones de disipadores optimizados, validar su desempeño bajo condiciones representativas y extraer directrices prácticas para ingenieros de sistemas. 
+
+Investigaciones previas han mostrado el potencial de la optimización numérica con PCM para manejar disipación transitoria \cite{Hu2024}; no obstante, su aplicación específica en escenarios dinámicos de telecomunicaciones presenta brechas importantes que esta investigación busca cerrar.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig1.png}
+\caption{Evolución de la densidad de potencia en electrónicos para telecomunicaciones (2015--2025).}
+\label{fig:evolucion_densidad}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Requisitos térmicos típicos en sistemas 5G/6G.}
+\label{tab:requisitos_termicos}
+\begin{tabular}{lcc}
+\toprule
+Parámetro & Valor típico & Requisito crítico \\
+\midrule
+Flujo de calor máximo & 300--1200\,W/cm² & $<85^\circ$C unión \\
+Temperatura ambiente & $-5^\circ$C a $55^\circ$C & Operación continua \\
+MTBF objetivo & $>10^6$ horas & Alta disponibilidad \\
+\bottomrule
+\end{tabular}
+\end{table}

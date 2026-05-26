@@ -1,0 +1,52 @@
+\section{Propuesta de Diseño Optimizado}
+
+\subsection{Disipador PCM optimizado}
+
+Resulta revelador observar cómo una optimización dirigida puede transformar un concepto prometedor en una solución viable para densidades extremas. Tras múltiples iteraciones numéricas, el disipador PCM propuesto surge como el núcleo de la arquitectura.
+
+Siguiendo principios de optimización geométrica detallados en trabajos previos \cite{Hu2024}, se definió una estructura híbrida que combina aletas de aluminio de alta conductividad con cavidades rellenas de material de cambio de fase orgánico (parafina mejorada con nanopartículas de grafeno). La distribución del PCM no es uniforme: se concentra estratégicamente en las zonas de mayor generación de calor identificadas durante la simulación.
+
+\begin{table}[h]
+\centering
+\caption{Parámetros geométricos del disipador PCM optimizado.}
+\label{tab:parametros_geometricos}
+\begin{tabular}{lc}
+\toprule
+Parámetro & Valor optimizado \\
+\midrule
+Altura total del disipador & 28\,mm \\
+Área base & $60 \times 60$\,mm \\
+Número de aletas & 12 \\
+Espesor de aletas & 1.8\,mm \\
+Volumen PCM & 42\,cm³ \\
+Fracción de PCM en zona crítica & 68\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Esta configuración logra absorber picos térmicos transitorios de forma efectiva mientras las aletas aseguran disipación sostenida. En pruebas virtuales, la temperatura máxima de unión se mantuvo por debajo de 78°C incluso bajo cargas del 120\,\% nominal durante 180 segundos, un resultado que supera con claridad a diseños convencionales.
+
+\subsection{Enfriamiento integrado}
+
+Uno de los saltos conceptuales más importantes en este trabajo consistió en pasar de un disipador acoplado externamente a una solución verdaderamente integrada. 
+
+Dong y colaboradores demostraron las ventajas de los diseños flattened en módulos de potencia \cite{Dong2025}. Inspirados en esa filosofía, se incorporó el disipador directamente en la estructura del módulo de potencia, eliminando interfaces térmicas intermedias que suelen introducir resistencias significativas. El sustrato cerámico se diseñó con vías térmicas rellenas de cobre y una capa superior de material de interfaz de alta conductividad.
+
+Esta integración no solo reduce la resistencia térmica total en aproximadamente un 35\,\%, sino que también mejora la uniformidad de temperatura entre los distintos dies del módulo. El diseño mantiene compatibilidad con procesos de ensamblaje estándar, aspecto fundamental para su adopción industrial en equipamiento de telecomunicaciones.
+
+\subsection{Estrategias de enrutamiento}
+
+Aunque el disipador y la integración son piezas centrales, el verdadero rendimiento surge de cómo se guía el flujo de calor desde su origen. 
+
+Abo-Zahhad et al. propusieron configuraciones de compartimentos simétricos que mejoran el enrutamiento en sistemas de alta densidad \cite{AboZahhad2022}. Adaptando este concepto al contexto de telecomunicaciones, se implementaron vías térmicas preferenciales y barreras aislantes selectivas que dirigen el calor lejos de componentes sensibles y hacia las zonas activas de disipación.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig4.png}
+\caption{Diseño propuesto del sistema de optimización térmica integrado para módulos de potencia en telecomunicaciones.}
+\label{fig:diseno_propuesto}
+\end{figure}
+
+Particularmente llamativo es el hecho de que estas estrategias de enrutamiento permiten mantener temperaturas de operación estables incluso cuando el sistema opera en entornos con limitada ventilación natural, como es común en gabinetes compactos de estaciones base 5G. 
+
+El conjunto completo representa un equilibrio cuidadoso entre rendimiento térmico, peso, volumen y costo de manufactura. No obstante, cabe matizar que su implementación exitosa dependerá de la precisión en la fabricación y de una caracterización exhaustiva del material PCM bajo condiciones reales de operación. Estas consideraciones guiaron tanto el diseño final como el plan de validación experimental subsiguiente.

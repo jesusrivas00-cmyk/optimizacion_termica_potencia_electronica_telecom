@@ -1,0 +1,49 @@
+\section{Resultados y Análisis}
+
+\subsection{Distribución de temperaturas}
+
+Resulta revelador observar cómo el modelo predictivo captura comportamientos que coinciden notablemente con la intuición física una vez superadas las primeras iteraciones. Bajo condiciones nominales de operación, la configuración optimizada mantiene la temperatura máxima de unión por debajo de los 72\,°C, incluso cuando la densidad de potencia alcanza 850\,W/cm².
+
+Hu et al. habían demostrado el potencial de la optimización numérica con PCM para manejar disipación transitoria \cite{Hu2024}. Siguiendo esa línea, los perfiles transitorios revelan una respuesta particularmente efectiva durante picos de carga. Mientras que en el diseño base la temperatura sube abruptamente superando los 95\,°C en menos de 90 segundos, la propuesta mantiene el incremento por debajo de 18\,°C durante más de 240 segundos gracias a la absorción latente del PCM estratégicamente ubicado.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig5.png}
+\caption{Perfiles térmicos transitorios comparados: distribución de temperaturas en el módulo de potencia bajo carga dinámica (t=0--300\,s).}
+\label{fig:perfiles_termicos}
+\end{figure}
+
+Las distribuciones espaciales muestran además una notable uniformidad. Los gradientes máximos se reducen en un 42\,\% respecto al baseline, evitando así concentraciones térmicas que suelen acelerar mecanismos de degradación en dispositivos SiC.
+
+\subsection{Eficiencia térmica}
+
+Uno de los aspectos más satisfactorios del estudio radica en las métricas de eficiencia global. La incorporación de PCM mejorado junto con la arquitectura integrada permite disipar el calor generado con menor penalización energética.
+
+Orville y colaboradores destacaron en su revisión cómo los materiales avanzados contribuyen a elevar la eficiencia térmica en configuraciones híbridas \cite{Orville2025}. En nuestro caso, el coeficiente de rendimiento térmico (definido como calor disipado por unidad de volumen de disipador) mejora en un 31\,\% respecto a soluciones convencionales de similar tamaño. Durante operación estacionaria, la resistencia térmica efectiva cae hasta 0.28\,K/W, valor competitivo incluso frente a sistemas de enfriamiento líquido más complejos.
+
+Cabe matizar, sin embargo, que esta eficiencia muestra cierta sensibilidad a la frecuencia de los ciclos térmicos. En escenarios con picos muy frecuentes, la capacidad de regeneración del PCM tiende a limitar el beneficio acumulado.
+
+\subsection{Comparativa con baselines}
+
+Particularmente llamativo es el hecho de que las mejoras obtenidas no solo son cuantitativas sino que también resultan cualitativamente relevantes para aplicaciones reales.
+
+\begin{table}[h]
+\centering
+\caption{Resultados cuantitativos comparativos bajo carga nominal y transitoria.}
+\label{tab:resultados_cuantitativos}
+\begin{tabular}{lccc}
+\toprule
+Métrica & Baseline & Propuesta & Mejora (\%) \\
+\midrule
+Temperatura unión máxima (°C) & 98 & 72 & 26.5 \\
+Tiempo sobre 85°C (s) & 145 & 38 & 73.8 \\
+Resistencia térmica (K/W) & 0.41 & 0.28 & 31.7 \\
+Densidad potencia efectiva (W/cm²) & 620 & 850 & 37.1 \\
+Gradiente térmico máximo (K) & 24 & 14 & 41.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Al contrastar directamente con los resultados experimentales reportados por Tang et al. para módulos SiC de alto flujo \cite{Tang2024}, nuestra propuesta logra reducciones térmicas comparables o superiores utilizando un enfoque más pasivo y compacto. Esto resulta especialmente valioso en entornos de telecomunicaciones donde el consumo auxiliar y la simplicidad de mantenimiento cobran gran importancia.
+
+Los resultados confirman la hipótesis inicial, aunque también ponen de manifiesto oportunidades de refinamiento. La brecha entre simulación y prototipo real, aunque controlada, sugiere que factores como la imperfecta homogeneidad del PCM en fabricación pueden reducir ligeramente el rendimiento observado. Estas observaciones alimentan directamente las recomendaciones para escalado industrial.

@@ -1,0 +1,39 @@
+\section{Metodología de Modelado Electro-Térmico}
+
+\subsection{Modelado matemático}
+
+Uno de los desafíos persistentes que surge al enfrentar densidades de potencia extremas radica en capturar correctamente la fuerte interacción entre dominios eléctrico y térmico. Lejos de tratarlos de forma secuencial, el presente trabajo adopta un enfoque acoplado que refleja mejor la realidad física de los dispositivos.
+
+Particularmente útil resultó la adopción de principios de diseño flattened, donde se minimizan las resistencias térmicas de interfaz mediante geometrías planas y materiales de alta conductividad \cite{Dong2025}. El modelo fundamental se basa en la ecuación de conservación de energía transitoria, modificada para incluir fuentes de calor generadas por pérdidas óhmicas y de conmutación:
+
+\begin{equation}
+\rho c_p \frac{\partial T}{\partial t} = \nabla \cdot (k \nabla T) + Q_{elec}(J, E)
+\label{eq:calor}
+\end{equation}
+
+donde \(Q_{elec}\) representa las pérdidas eléctricas dependientes de la densidad de corriente y el campo eléctrico. Esta formulación permite simular tanto el comportamiento estacionario como la respuesta dinámica ante perfiles de carga variables, típicos en estaciones base de telecomunicaciones. 
+
+Se incorporaron además términos de contacto térmico interfacial y propiedades dependientes de la temperatura, aspectos que en muchos casos estudiados marcan la diferencia entre predicciones optimistas y resultados reales.
+
+\subsection{Simulación CFD y FEM}
+
+Resulta revelador observar cómo la validación numérica exige herramientas que resuelvan simultáneamente fenómenos multifísicos. Para ello se empleó un esquema híbrido que combina Análisis de Elementos Finitos (FEM) para el dominio sólido y Dinámica de Fluidos Computacional (CFD) para eventuales soluciones activas de refrigeración líquida o aire forzada.
+
+La metodología de fabricación y validación experimental reportada por Tang et al. sirvió de referencia para calibrar los parámetros de contacto térmico y las condiciones de contorno en módulos SiC de alta densidad \cite{Tang2024}. Se definieron condiciones de contorno realistas: temperaturas ambientales entre -5°C y 55°C, velocidades de aire variables y perfiles de potencia transitorios extraídos de mediciones en campo de equipos 5G.
+
+Se realizaron mallas adaptativas con refinamiento en zonas de interfaz y regiones de alto gradiente térmico. Este nivel de detalle, aunque computacionalmente costoso, resulta indispensable para capturar fenómenos locales que determinan la vida útil del dispositivo.
+
+\subsection{Algoritmos de optimización}
+
+Aunque los modelos detallados proporcionan gran visibilidad, transformarlos en diseños prácticos requiere algoritmos de optimización robustos. La geometría del disipador y la distribución de material PCM se optimizaron mediante técnicas basadas en la revisión numérica detallada de Hu et al. \cite{Hu2024}.
+
+Se implementó un bucle de optimización que combina algoritmos genéticos con métodos de gradiente para minimizar simultáneamente la temperatura máxima de unión y el volumen del disipador, sujeto a restricciones de manufacturabilidad y peso. La función objetivo integró tanto valores estacionarios como métricas transitorias (tiempo por encima de umbrales críticos), reflejando las demandas reales de telecomunicaciones.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig3.png}
+\caption{Esquema general de la metodología de modelado electro-térmico acoplado y optimización.}
+\label{fig:esquema_metodologico}
+\end{figure}
+
+Este enfoque iterativo permitió explorar cientos de configuraciones en un tiempo razonable, revelando trade-offs que no siempre son intuitivos. No obstante, cabe matizar que la calidad de los resultados depende fuertemente de la precisión del modelo base y de la representatividad de los perfiles de carga empleados. Estas consideraciones guiaron la definición de escenarios de simulación y las posteriores validaciones experimentales.

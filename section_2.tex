@@ -1,0 +1,48 @@
+\section{Estado del Arte y Antecedentes}
+
+\subsection{Enfriamiento convencional y avanzado}
+
+Aunque los enfoques tradicionales de enfriamiento han acompañado el desarrollo de la electrónica de potencia durante décadas, sus limitaciones se vuelven evidentes bajo las demandas actuales. Disipadores de aluminio con aletas, heat pipes y ventilación forzada siguen dominando muchas instalaciones por su simplicidad y bajo costo inicial. Sin embargo, resultan claramente insuficientes cuando la densidad de potencia escala de forma agresiva.
+
+Resulta revelador observar cómo configuraciones más innovadoras logran mejoras sustanciales. Particularmente llamativo es el caso de sistemas basados en microcanales líquidos que, mediante enrutamiento preciso del fluido refrigerante, consiguen manejar flujos térmicos entre 200 y 450\,W/cm² con gradientes de temperatura notablemente más controlados \cite{AboZahhad2022}. Estos diseños no solo incrementan la densidad alcanzable sino que también mejoran la uniformidad térmica, aspecto crítico para evitar puntos calientes en módulos multichip. 
+
+No obstante, cabe matizar que el paso a soluciones activas introduce complejidad mecánica, consumo energético adicional y desafíos de mantenimiento, especialmente en entornos de telecomunicaciones remotos donde la fiabilidad debe ser máxima.
+
+\subsection{Materiales y PCM}
+
+Uno de los caminos más prometedores en los últimos años ha sido la incorporación inteligente de materiales de cambio de fase. Lejos de ser un asunto resuelto, la literatura reciente sugiere que los PCM ofrecen una capacidad única para absorber picos térmicos transitorios sin requerir sistemas de refrigeración continua de alta potencia.
+
+Orville y colaboradores realizaron una revisión exhaustiva donde comparan diferentes familias de materiales y configuraciones híbridas, destacando cómo la integración de PCM con estructuras metáicas porosas o grafeno mejora significativamente la conductividad térmica efectiva mientras mantiene la capacidad de almacenamiento latente \cite{Orville2025}. En muchos casos estudiados, estas soluciones logran extender el tiempo de operación segura bajo sobrecargas en más de un 40\,\%, aunque tienden a mostrar degradación de rendimiento tras ciclos repetidos.
+
+Esta aproximación resulta especialmente atractiva para aplicaciones con perfiles de carga variables, donde el calor no es constante sino que presenta picos predecibles. Aun así, la selección del material y su encapsulación siguen representando un delicado equilibrio entre capacidad térmica, compatibilidad química y durabilidad a largo plazo.
+
+\subsection{Optimización en power electronics}
+
+Particularmente llamativo es el hecho de que los avances más recientes ya no tratan el aspecto térmico como un problema aislado, sino como una variable inseparable del diseño eléctrico. 
+
+Tang et al. presentaron un módulo SiC con enfriamiento integrado capaz de disipar flujos superiores a 1000\,W/cm², demostrando que el co-diseño electro-térmico permite empujar los límites de densidad de potencia sin comprometer la confiabilidad \cite{Tang2024}. En una línea similar, Dong y su equipo exploraron diseños flattened que optimizan el camino de conducción térmica mediante arquitecturas planas y materiales de interfaz avanzados, consiguiendo mejoras sustanciales en la gestión térmica global \cite{Dong2025}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig2.png}
+\caption{Revisión cronológica de técnicas de gestión térmica en electrónica de potencia (2018--2025).}
+\label{fig:revision_cronologica}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Comparativa de técnicas de enfriamiento térmico en electrónica de alta densidad.}
+\label{tab:comparativa_tecnicas}
+\begin{tabular}{lcccc}
+\toprule
+Técnica & Flujo máximo (W/cm²) & Complejidad & Consumo auxiliar & Aplicabilidad telecom \\
+\midrule
+Disipador pasivo & 50--150 & Baja & Nulo & Limitada \\
+Microcanales líquidos & 200--450 & Media & Medio & Alta \\
+PCM híbrido & 300--800 & Media-Alta & Bajo & Muy alta \\
+Enfriamiento integrado SiC & $>1000$ & Alta & Variable & Estratégica \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Estos desarrollos, aunque impresionantes, revelan brechas importantes. La mayoría de las soluciones optimizadas se validan bajo condiciones de laboratorio estables, mientras que los sistemas reales de telecomunicaciones enfrentan variaciones ambientales amplias, ciclos de carga impredecibles y restricciones severas de espacio y mantenimiento. Cerrar esta brecha entre demostraciones controladas y despliegues industriales constituye uno de los principales desafíos que motiva el presente trabajo.

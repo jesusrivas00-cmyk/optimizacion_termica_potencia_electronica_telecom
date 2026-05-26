@@ -1,0 +1,48 @@
+\section{Estado del Arte y Antecedentes}
+
+\subsection{Enfriamiento convencional y avanzado}
+
+Aunque los enfoques tradicionales han acompañado fielmente el crecimiento de la electrónica de potencia, sus limitaciones se hacen cada vez más evidentes ante las demandas actuales. Disipadores de aletas, heat pipes y sistemas de aire forzado siguen siendo ampliamente utilizados por su madurez y bajo costo. Sin embargo, su capacidad se satura rápidamente cuando la densidad térmica escala.
+
+Resulta revelador observar cómo configuraciones avanzadas logran romper estos límites. Particularmente llamativo es el empleo de microcanales para enrutamiento preciso del refrigerante, que consiguen manejar flujos térmicos entre 200 y 450\,W/cm² con mejor uniformidad y menor resistencia térmica total \cite{AboZahhad2022}. Estos diseños incrementan notablemente la densidad de potencia alcanzable, aunque introducen complejidad hidráulica, riesgo de obstrucción y mayor consumo energético auxiliar.
+
+En contextos de telecomunicaciones, donde el mantenimiento es costoso y la fiabilidad crítica, esta compensación entre rendimiento y robustez genera decisiones difíciles.
+
+\subsection{Materiales y PCM}
+
+Uno de los caminos más interesantes explorados recientemente radica en el uso estratégico de materiales de cambio de fase. Lejos de ser una solución madura, la literatura sugiere que los PCM pueden absorber picos térmicos de manera pasiva, reduciendo la dependencia de sistemas de refrigeración activos.
+
+Orville y su equipo ofrecen una revisión exhaustiva que compara distintas familias de materiales y configuraciones híbridas, destacando cómo la combinación de PCM con matrices porosas o aditivos de alta conductividad mejora sustancialmente el desempeño transitorio \cite{Orville2025}. En muchos casos estudiados, estas soluciones extienden el tiempo de operación segura bajo sobrecarga, si bien tienden a mostrar fatiga tras cientos de ciclos térmicos.
+
+\begin{table}[h]
+\centering
+\caption{Comparativa de técnicas de enfriamiento térmico en electrónica de alta densidad.}
+\label{tab:comparativa_tecnicas}
+\begin{tabular}{lcccc}
+\toprule
+Técnica & Flujo máximo (W/cm²) & Complejidad & Consumo auxiliar & Aplicabilidad telecom \\
+\midrule
+Disipador pasivo & 50--150 & Baja & Nulo & Limitada \\
+Microcanales líquidos & 200--450 & Media & Medio & Alta \\
+PCM híbrido & 300--800 & Media-Alta & Bajo & Muy alta \\
+Enfriamiento integrado & $>1000$ & Alta & Variable & Estratégica \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Esta aproximación resulta especialmente atractiva para perfiles de carga variables característicos de redes 5G/6G, aunque la selección y encapsulación del material siguen requiriendo cuidadosa ingeniería.
+
+\subsection{Optimización en power electronics}
+
+Particularmente llamativo es el hecho de que los desarrollos más recientes ya no abordan el problema térmico de forma aislada. 
+
+Tang et al. demostraron un módulo SiC con enfriamiento integrado capaz de disipar más de 1000\,W/cm², evidenciando las ventajas del co-diseño electro-térmico \cite{Tang2024}. De manera complementaria, Dong y colaboradores exploraron arquitecturas flattened que optimizan los caminos de conducción térmica, logrando mejoras significativas en densidad de potencia y uniformidad térmica \cite{Dong2025}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig2.png}
+\caption{Revisión cronológica de técnicas de gestión térmica en electrónica de potencia (2018--2025).}
+\label{fig:revision_cronologica}
+\end{figure}
+
+Estos avances, aunque impresionantes, dejan al descubierto brechas importantes. La mayoría de las soluciones se validan en condiciones de laboratorio controladas, mientras los despliegues reales en telecomunicaciones enfrentan amplias variaciones ambientales, ciclos de carga impredecibles y severas restricciones de espacio y mantenimiento. Precisamente esta desconexión entre demostraciones académicas y necesidades industriales motiva el enfoque propuesto en este trabajo.
